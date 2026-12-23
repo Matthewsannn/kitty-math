@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Kitty Math</title>
+<meta property="og:title" content="Kitty Math"><meta property="og:description" content="Join my league!"><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#b7d5e3;color:#22303f;font:18px/1.5 ui-rounded,system-ui,sans-serif}
+main{box-sizing:border-box;width:min(420px,100% - 32px);background:#f6eedc;border-radius:24px;padding:32px 24px;text-align:center}
+h1{font-size:36px;line-height:1.1;color:#2b4a78;margin:0 0 12px}p{margin:0 0 16px}#code{font-size:32px;font-weight:700;letter-spacing:.12em}
+a{display:block;border-radius:16px;padding:16px;margin:0 0 12px;font-weight:700;text-decoration:none;background:#fff;color:#22303f}a.main{background:#2b4a78;color:#fff}small{color:#516374}[hidden]{display:none}
+</style></head><body><main><h1>Kitty Math</h1><p id="t"></p><p id="code" hidden></p><a class="main" id="open" hidden></a><a id="get" href="https://apps.apple.com/app/id6850928951"></a><small id="n" hidden></small></main><script>
+const T={tr:['Bir lige davet edildin!','Oyunda aç','App Store\'dan indir','Oyun yüklü değilse önce indir, sonra bu sayfaya dönüp "Oyunda aç"a bas.','Sayıları birleştir, hedefe ulaş!'],
+en:['You are invited to a league!','Open in the game','Get it on the App Store','No game yet? Install it first, then come back here and tap "Open in the game".','Merge numbers, hit the target!'],
+ru:['Тебя зовут в лигу!','Открыть в игре','Загрузить в App Store','Если игры ещё нет, сначала установи её, а потом вернись сюда и нажми «Открыть в игре».','Соединяй числа и достигай цели!']};
+const $=i=>document.getElementById(i),l=(navigator.language||'en').slice(0,2).toLowerCase(),k=T[l]?l:'en',x=T[k];document.documentElement.lang=k;
+function show(){const m=/^#([2-9A-HJ-NP-Z]{6})$/i.exec(location.hash),c=m?m[1].toUpperCase():'';$('t').textContent=c?x[0]:x[4];$('get').textContent=x[2];$('open').textContent=x[1];$('n').textContent=x[3];$('code').textContent=c;for(const i of['code','open','n'])$(i).hidden=!c;if(c)$('open').href='kittymath://lig/'+c}
+show();addEventListener('hashchange',show)</script></body></html>
